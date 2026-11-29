@@ -1,4 +1,3 @@
-import '@angular/localize/init';
 import { describe, expect, it } from 'vitest';
 import { UserSelection } from './user-selection.model';
 

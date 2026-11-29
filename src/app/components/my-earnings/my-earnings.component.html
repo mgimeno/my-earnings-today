@@ -1,4 +1,6 @@
-<form (submit)="$event.preventDefault(); tryCalculate()">
+<!-- novalidate: missing details are listed together in the app's own dialog, not by the
+browser's one-field-at-a-time bubbles (the fields stay "required" for assistive technology). -->
+<form novalidate (submit)="$event.preventDefault(); tryCalculate()">
   @if (userSelection(); as currentUserSelection) {
     @if (!showResults()) {
       <div class="text-center">
@@ -41,6 +43,7 @@
           <button type="button" mat-raised-button (click)="shareCurrentUrl()">
             <mat-icon>share</mat-icon>&nbsp;<span i18n="@@my-earnings.share-this">Share this</span>
           </button>
+          <app-live-updates-toggle />
         </div>
       </div>
     }

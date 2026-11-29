@@ -1,4 +1,3 @@
-import '@angular/localize/init';
 import { describe, expect, it } from 'vitest';
 import { AppConstants } from '../constants/app.constant';
 import { CurrencyHelper } from './currency-helper';

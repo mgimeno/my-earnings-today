@@ -1,5 +1,8 @@
 export type SupportedLanguageCode = 'de' | 'en' | 'es' | 'fr' | 'it' | 'pt';
 
+/** Language codes in preference order, as reported by the browser or read from storage. */
+export type LanguageCodeList = readonly (string | null | undefined)[];
+
 export const DEFAULT_LANGUAGE_CODE: SupportedLanguageCode = 'en';
 export const LANGUAGE_STORAGE_KEY = 'language';
 export const SUPPORTED_LANGUAGE_CODES: readonly SupportedLanguageCode[] = [

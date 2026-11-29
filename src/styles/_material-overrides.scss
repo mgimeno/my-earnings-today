@@ -55,7 +55,7 @@ html {
 }
 
 .mat-mdc-form-field .mat-mdc-text-field-wrapper {
-  border: px-to-rem(1px) solid var(--border-color);
+  border: px-to-rem(1px) solid var(--control-border-color);
   border-radius: px-to-rem(8px);
   background-color: var(--surface-color);
   transition:
@@ -77,7 +77,7 @@ html {
 }
 
 .mat-mdc-form-field.mat-focused .mat-mdc-text-field-wrapper {
-  border-color: var(--primary-color-light);
+  border-color: var(--primary-color);
   box-shadow: var(--focus-ring);
 }
 

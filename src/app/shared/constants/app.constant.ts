@@ -99,12 +99,15 @@ export namespace AppConstants {
       },
     ];
 
+    // Same hues as before (rose, blue, amber, purple, teal), darkened so every bar reaches 3:1
+    // against the white chart (WCAG 1.4.11) and every value label, drawn in its bar's colour,
+    // reaches 4.5:1 (WCAG 1.4.3).
     public static readonly CHART_BACKGROUND_COLOURS: string[] = [
-      'rgb(255, 99, 132)',
-      '#3e95cd',
-      'rgb(255, 205, 86)',
-      '#8e5ea2',
-      '#71cdcd',
+      '#c8375f',
+      '#2b6cb0',
+      '#9a6700',
+      '#6b46c1',
+      '#0f766e',
     ];
   }
 }

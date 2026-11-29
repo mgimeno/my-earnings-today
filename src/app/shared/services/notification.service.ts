@@ -24,7 +24,10 @@ export class NotificationService {
   private open(message: string, type: NotificationType): void {
     this.snackBar.openFromComponent(NotificationSnackbarComponent, {
       data: { message, type } satisfies NotificationSnackbarData,
-      duration: 3000,
+      // Long enough to read at a relaxed pace; screen readers get it from a live region.
+      duration: type === 'error' ? 7000 : 5000,
+      // Something the user asked for did not happen: worth interrupting for.
+      politeness: type === 'error' ? 'assertive' : 'polite',
       horizontalPosition: 'center',
       verticalPosition: 'bottom',
       panelClass: ['app-snackbar', `app-snackbar-${type}`],

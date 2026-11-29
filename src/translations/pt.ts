@@ -17,7 +17,6 @@ export const PT_TRANSLATIONS: AppTranslations = {
   'compare-tool.back': 'Editar definições',
   'compare-tool.share-this': 'Partilhar',
   'compare-tool.person': 'Pessoa',
-  'compare-tool.remove-person': 'Remover pessoa',
   'compare-tool.remove-person-title': 'Remover {$personName}',
   'compare-tool.cancel': 'Cancelar',
   'compare-tool.remove': 'Remover',
@@ -46,8 +45,6 @@ export const PT_TRANSLATIONS: AppTranslations = {
   'compare-tool-details.this-week': 'esta semana',
   'compare-tool-details.this-month': 'este mês',
   'compare-tool-details.this-year': 'este ano',
-  'compare-tool-details.total-expected-chart': 'Gráfico do total esperado',
-  'compare-tool-details.hours-worked-chart': 'Gráfico das horas trabalhadas',
 
   'tiles.stopwatch': 'Cronómetro',
   'tiles.this-hour': 'Esta hora',
@@ -152,4 +149,13 @@ export const PT_TRANSLATIONS: AppTranslations = {
   'user-selection-model.you-start-work-tomorrow-at': 'Amanhã começas a trabalhar às',
 
   'select-language.select': 'Seleciona um idioma',
+
+  'menu.skip-to-content': 'Saltar para o conteúdo principal',
+  'user-selection.currency': 'Moeda',
+  'user-selection.pay-period': 'Período de pagamento',
+  'compare-tool-details.view': 'Vista',
+  'compare-tool-details.amounts': 'Montantes',
+  'live-updates.pause': 'Pausar atualização em tempo real',
+  'live-updates.resume': 'Retomar atualização em tempo real',
+  'about.opens-in-new-tab': '(abre num novo separador)',
 };

@@ -16,6 +16,9 @@ const TICK_INTERVAL_IN_MS = 1000;
  *
  * Focus is deliberately not tracked. A visible but unfocused window is not
  * throttled, so pausing on blur would freeze a counter the user can still see.
+ *
+ * The user can also pause it: amounts that change every second, next to content
+ * they are trying to read, must be stoppable (WCAG 2.2.2 Pause, Stop, Hide).
  */
 @Injectable({
   providedIn: 'root',
@@ -23,8 +26,10 @@ const TICK_INTERVAL_IN_MS = 1000;
 export class ClockService {
   private readonly document = inject(DOCUMENT);
   private readonly currentTime = signal(new Date());
+  private readonly isPaused = signal(false);
 
   readonly now = this.currentTime.asReadonly();
+  readonly paused = this.isPaused.asReadonly();
 
   private tickTimeoutId: number | null = null;
 
@@ -41,8 +46,28 @@ export class ClockService {
     this.syncWithPageVisibility();
   }
 
+  /** Freezes every live amount where it is, until `resume()`. */
+  pause(): void {
+    this.isPaused.set(true);
+    this.stop();
+  }
+
+  /** Jumps the amounts to the current time and keeps them live again. */
+  resume(): void {
+    this.isPaused.set(false);
+    this.syncWithPageVisibility();
+  }
+
+  togglePaused(): void {
+    if (this.isPaused()) {
+      this.resume();
+    } else {
+      this.pause();
+    }
+  }
+
   private readonly syncWithPageVisibility = (): void => {
-    if (this.document.hidden) {
+    if (this.document.hidden || this.isPaused()) {
       this.stop();
       return;
     }

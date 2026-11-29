@@ -84,6 +84,7 @@
   .chart-container {
     position: relative;
     width: 100%;
+    margin: 0;
     min-height: px-to-rem(240px);
     padding: px-to-rem(14px);
     border: px-to-rem(1px) solid var(--border-color);

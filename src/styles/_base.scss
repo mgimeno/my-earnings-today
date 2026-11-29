@@ -89,6 +89,12 @@ input::-webkit-inner-spin-button {
   margin: 0;
 }
 
+// Content scrolls inside mat-sidenav-content, under a fixed toolbar on small screens: keep
+// anything scrolled into view (e.g. by keyboard focus) clear of it (WCAG 2.4.11).
+[data-app-scroll-container] {
+  scroll-padding-block: px-to-rem(16px);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -8,17 +8,30 @@
   --primary-color-lighter: #57cc99;
   --primary-color-lightest: #d9f4ec;
   --accent-color: #f59f00;
+
+  // Text on the accent colour: white only reaches 2.1:1 on it, this reaches 7.6:1.
+  --on-accent-color: #17212f;
   --success-color: #12805c;
   --danger-color: #c2410c;
   --ink-color: #17212f;
-  --muted-color: #667085;
+
+  // At least 4.5:1 on every surface it is used on (white, page and muted backgrounds).
+  --muted-color: #5b6577;
   --page-bg: #f4f7fb;
   --surface-color: #fff;
   --surface-muted-color: #edf4f8;
   --border-color: #d8e3ec;
+
+  // Form controls need a 3:1 boundary to be found (WCAG 1.4.11); cards can stay soft.
+  --control-border-color: #7a8ca0;
   --primary-border-hover: #87a8bc;
   --soft-divider-color: #e3ebf2;
-  --focus-ring: 0 0 0 #{px-to-rem(3px)} rgba(56, 163, 165, 0.2);
+  --focus-color: #173a56;
+  --focus-ring-width: #{px-to-rem(3px)};
+  --focus-ring-offset: #{px-to-rem(2px)};
+
+  // Focused form fields: a solid 2px ring on top of the border, 3:1+ against white.
+  --focus-ring: 0 0 0 #{px-to-rem(2px)} var(--primary-color);
   --soft-shadow: 0 #{px-to-rem(10px)} #{px-to-rem(28px)} rgba(23, 58, 86, 0.1);
   --lifted-shadow: 0 #{px-to-rem(18px)} #{px-to-rem(42px)} rgba(23, 58, 86, 0.16);
   --motion-fast: 120ms;

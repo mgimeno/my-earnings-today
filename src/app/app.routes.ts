@@ -15,11 +15,13 @@ export const routes: Routes = [
       import('./components/compare-tool/compare-tool.component').then(
         (m) => m.CompareToolComponent,
       ),
+    title: $localize`:@@menu.compare:Compare`,
     data: { preload: true, preloadPriority: 20 },
   },
   {
     path: 'about',
     loadComponent: () => import('./components/about/about.component').then((m) => m.AboutComponent),
+    title: $localize`:@@menu.help:Help`,
     data: { preload: true, preloadPriority: 10 },
   },
   { path: '**', redirectTo: '' },

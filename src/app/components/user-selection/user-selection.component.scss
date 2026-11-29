@@ -110,7 +110,7 @@
   .week-days .mat-mdc-checkbox:hover {
     border-color: var(--primary-color-light);
     background: #fff;
-    box-shadow: var(--focus-ring);
+    box-shadow: var(--soft-shadow);
     transform: translateY(px-to-rem(-1px));
   }
 }

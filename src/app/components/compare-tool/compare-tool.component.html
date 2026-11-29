@@ -1,4 +1,5 @@
-<form class="compare-tool" (submit)="$event.preventDefault(); tryCalculate()">
+<!-- novalidate: see my-earnings.component.html. -->
+<form class="compare-tool" novalidate (submit)="$event.preventDefault(); tryCalculate()">
   @let selections = userSelections();
   @let showingResults = showResults();
 
@@ -9,31 +10,29 @@
         @for (userSelection of selections; track userSelection.personNumber; let index = $index) {
           <mat-tab>
             <ng-template mat-tab-label>
-              <section class="tab-label">
-                <span class="title">{{ userSelection.name }}</span>
-                @if (index > 0) {
-                  <button
-                    mat-icon-button
-                    type="button"
-                    class="close-button"
-                    (click)="removePerson($event, index)"
-                    aria-label="Remove person"
-                    i18n-aria-label="@@compare-tool.remove-person"
-                    matTooltip="Remove"
-                    matTooltipPosition="above"
-                    matTooltipClass="remove-tooltip"
-                    i18n-matTooltip="@@compare-tool.remove"
-                  >
-                    <mat-icon class="close-icon">clear</mat-icon>
-                  </button>
-                }
-              </section>
+              <span class="tab-label-title">{{ userSelection.name }}</span>
             </ng-template>
             <app-user-selection
               [userSelection]="userSelection"
               [isCompareTool]="true"
               [autoFocusRate]="activeTabIndex() === index"
             ></app-user-selection>
+            <!-- Removing lives in the panel, not on the tab: a button inside a tab is a control
+            nested in a control, which keyboards and screen readers cannot reach reliably. -->
+            @if (index > 0) {
+              <div class="remove-person">
+                <button
+                  mat-button
+                  type="button"
+                  class="remove-person-button"
+                  aria-haspopup="dialog"
+                  (click)="removePerson(index)"
+                >
+                  <mat-icon>delete</mat-icon>
+                  <span>{{ getRemovePersonLabel(userSelection) }}</span>
+                </button>
+              </div>
+            }
           </mat-tab>
         }
       </mat-tab-group>
@@ -65,6 +64,7 @@
         <button type="button" mat-raised-button (click)="shareCurrentUrl()">
           <mat-icon>share</mat-icon>&nbsp;<span i18n="@@compare-tool.share-this">Share this</span>
         </button>
+        <app-live-updates-toggle />
       </div>
     </div>
   }

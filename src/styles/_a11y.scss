@@ -1,0 +1,83 @@
+@use '@angular/material' as mat;
+@use 'functions' as *;
+
+// Accessibility foundations shared by every screen: one focus indicator for the whole app,
+// a skip link, a screen-reader-only utility and colours that survive Windows contrast themes.
+// Reduced motion is handled next to the motion tokens, in _base.scss.
+
+// Material components (buttons, list items, tabs, checkboxes, options...) draw their focus ring
+// with the "strong focus indicator"; by default only a faint state layer shows focus.
+@include mat.strong-focus-indicators(
+  (
+    border-style: solid,
+    border-width: 3px,
+    border-radius: 10px,
+    border-color: var(--focus-color),
+  )
+);
+
+.mat-mdc-icon-button {
+  --mat-focus-indicator-border-radius: 50%;
+}
+
+// Native controls that are not Material components get the same ring. Anything Material renders
+// (buttons, list items, tabs, selects, the inputs inside checkboxes...) already shows focus its
+// own way, and a second ring on top would double it or land on a visually hidden input.
+:where(a, button, [tabindex]:not([tabindex='-1'])):not(
+    [class*='mat-mdc-'],
+    [class*='mdc-']
+  ):focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+// Hidden on screen, still read by assistive technology.
+.visually-hidden {
+  position: absolute !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+  clip-path: inset(50%) !important;
+}
+
+// First Tab stop on every page (WCAG 2.4.1): jumps past the navigation straight to the content.
+.skip-link {
+  position: fixed;
+  top: px-to-rem(8px);
+  left: px-to-rem(8px);
+  z-index: 1100;
+  padding: px-to-rem(10px) px-to-rem(16px);
+  border-radius: px-to-rem(8px);
+  background: var(--primary-color-dark);
+  color: #fff;
+  font-weight: 800;
+  text-decoration: none;
+  transform: translateY(calc(-100% - #{px-to-rem(16px)}));
+
+  &:focus-visible {
+    outline-color: #fff;
+    outline-offset: px-to-rem(-5px);
+    transform: none;
+  }
+}
+
+// The main region takes focus after navigation; it is not a control, so no ring.
+main[tabindex='-1']:focus,
+h1[tabindex='-1']:focus {
+  outline: none;
+}
+
+@media (forced-colors: active) {
+  :root {
+    --focus-color: Highlight;
+  }
+
+  // Shadows and tints are removed in contrast themes: borders carry the state instead.
+  .mat-mdc-form-field.mat-focused .mat-mdc-text-field-wrapper {
+    outline: 2px solid Highlight;
+  }
+}

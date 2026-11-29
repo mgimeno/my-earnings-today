@@ -2,12 +2,15 @@
   @let selection = userSelection();
 
   @if (showName()) {
-    <mat-form-field class="full-width-form-field">
+    <mat-form-field class="full-width-form-field" hideRequiredMarker>
+      <mat-label>{{ namePlaceholder() }}</mat-label>
       <input
         type="text"
         maxlength="10"
         matInput
-        [placeholder]="namePlaceholder()"
+        required
+        [errorStateMatcher]="reportMissingDetailsOnCalculateOnly"
+        autocapitalize="words"
         [ngModel]="selection.name"
         (ngModelChange)="selection.name = $event"
         [ngModelOptions]="{ standalone: true }"
@@ -18,7 +21,8 @@
     </mat-form-field>
   }
 
-  <mat-form-field class="rate-form-field">
+  <mat-form-field class="rate-form-field" hideRequiredMarker>
+    <mat-label>{{ ratePlaceholder() }}</mat-label>
     <!--
       enterkeyhint="go": Enter here submits the parent form (Calculate).
       Android Chrome otherwise often shows "Next" on this field, and pressing it
@@ -33,7 +37,8 @@
       min="1"
       step="any"
       matInput
-      [placeholder]="ratePlaceholder()"
+      required
+      [errorStateMatcher]="reportMissingDetailsOnCalculateOnly"
       [ngModel]="selection.rate"
       (ngModelChange)="selection.rate = $event"
       [ngModelOptions]="{ standalone: true }"
@@ -44,8 +49,11 @@
     <!-- eslint-enable @angular-eslint/template/no-autofocus -->
   </mat-form-field>
 
+  <!-- The value shown ("$", "per month") reads naturally after the amount, so these two keep a
+  visual design without a label of their own; assistive technology still gets one. -->
   <mat-form-field class="currency-form-field">
     <mat-select
+      [aria-label]="currencyLabel"
       [ngModel]="selection.currencySymbol"
       (ngModelChange)="selection.currencySymbol = $event"
       [ngModelOptions]="{ standalone: true }"
@@ -62,6 +70,7 @@
 
   <mat-form-field class="frequency-form-field full-width-form-field">
     <mat-select
+      [aria-label]="payPeriodLabel"
       [ngModel]="selection.frequency"
       (ngModelChange)="selection.frequency = $event"
       [ngModelOptions]="{ standalone: true }"
@@ -74,9 +83,9 @@
     </mat-select>
   </mat-form-field>
 
-  <p class="section-description">{{ workingWeekText() }}</p>
+  <p class="section-description" [id]="workingWeekLabelId">{{ workingWeekText() }}</p>
 
-  <section class="week-days">
+  <section class="week-days" role="group" [attr.aria-labelledby]="workingWeekLabelId">
     <mat-checkbox
       [ngModel]="selection.weekWorkingDays[1]"
       (ngModelChange)="selection.weekWorkingDays[1] = $event"
@@ -137,23 +146,29 @@
 
   <br />
 
-  <p class="section-description">{{ workingHoursText() }}</p>
+  <p class="section-description" [id]="workingHoursLabelId">{{ workingHoursText() }}</p>
 
-  <mat-form-field class="time-form-field">
+  <mat-form-field class="time-form-field" hideRequiredMarker>
+    <mat-label>{{ fromPlaceholder }}</mat-label>
     <input
       type="time"
       matInput
-      [placeholder]="fromPlaceholder"
+      required
+      [errorStateMatcher]="reportMissingDetailsOnCalculateOnly"
+      [aria-describedby]="workingHoursLabelId"
       [ngModel]="selection.startTime"
       (ngModelChange)="selection.startTime = $event"
       [ngModelOptions]="{ standalone: true }"
     />
   </mat-form-field>
-  <mat-form-field class="time-form-field">
+  <mat-form-field class="time-form-field" hideRequiredMarker>
+    <mat-label>{{ toPlaceholder }}</mat-label>
     <input
       type="time"
       matInput
-      [placeholder]="toPlaceholder"
+      required
+      [errorStateMatcher]="reportMissingDetailsOnCalculateOnly"
+      [aria-describedby]="workingHoursLabelId"
       [ngModel]="selection.endTime"
       (ngModelChange)="selection.endTime = $event"
       [ngModelOptions]="{ standalone: true }"

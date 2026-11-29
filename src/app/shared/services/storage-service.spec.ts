@@ -1,6 +1,4 @@
-import '@angular/compiler';
 import { Injector, runInInjectionContext } from '@angular/core';
-import '@angular/localize/init';
 import { ActivatedRoute, Router } from '@angular/router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AppConstants } from '../constants/app.constant';

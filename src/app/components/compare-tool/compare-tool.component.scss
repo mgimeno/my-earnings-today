@@ -4,42 +4,34 @@
   display: block;
 }
 
-.tab-label {
+.tab-label-title {
+  display: block;
+  max-width: px-to-rem(160px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.remove-person {
   display: flex;
-  align-items: center;
-  gap: px-to-rem(4px);
-  min-width: 0;
+  justify-content: flex-end;
+  margin-top: px-to-rem(8px);
+}
 
-  .title {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
+.remove-person-button {
+  --mat-button-text-label-text-color: var(--danger-color);
 
-  .close-button {
-    width: px-to-rem(32px);
-    height: px-to-rem(32px);
-    padding: 0;
-    color: var(--muted-color);
-    transition:
-      background-color var(--motion-standard) var(--motion-ease),
-      color var(--motion-standard) var(--motion-ease),
-      transform var(--motion-fast) var(--motion-ease);
-
-    .close-icon {
-      font-size: px-to-rem(20px);
-      width: px-to-rem(20px);
-      height: px-to-rem(20px);
-    }
+  .mat-icon {
+    margin-right: px-to-rem(4px);
   }
 }
 
 .add-person-button {
   --mat-button-protected-container-color: var(--accent-color);
-  --mat-button-protected-label-text-color: #fff;
+  --mat-button-protected-label-text-color: var(--on-accent-color);
 
   background-color: var(--accent-color);
-  color: #fff;
+  color: var(--on-accent-color);
   font-size: px-to-rem(13px);
   font-weight: 700;
   line-height: 1.15;
@@ -47,24 +39,10 @@
   .add-icon {
     flex: 0 0 auto;
     margin-right: px-to-rem(5px);
-    color: #fff;
+    color: var(--on-accent-color);
   }
 
   .add-person-text {
     white-space: normal;
-  }
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .tab-label .close-button:hover {
-    background-color: rgba(194, 65, 12, 0.1);
-    color: var(--danger-color);
-    transform: scale(1.04);
-  }
-
-  @supports (color: color-mix(in srgb, white, black)) {
-    .tab-label .close-button:hover {
-      background-color: color-mix(in srgb, var(--danger-color) 10%, transparent);
-    }
   }
 }

@@ -11,6 +11,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { ActivatedRoute, Router } from '@angular/router';
+import { LiveUpdatesToggleComponent } from '../../shared/components/live-updates-toggle/live-updates-toggle.component';
 import { UserSelection } from '../../shared/models/user-selection.model';
 import { ShareService } from '../../shared/services/share.service';
 import { StorageService } from '../../shared/services/storage-service';
@@ -20,7 +21,13 @@ import { MyEarningsDetailsComponent } from '../my-earnings-details/my-earnings-d
 import { UserSelectionComponent } from '../user-selection/user-selection.component';
 
 @Component({
-  imports: [MatButtonModule, MatIconModule, MyEarningsDetailsComponent, UserSelectionComponent],
+  imports: [
+    LiveUpdatesToggleComponent,
+    MatButtonModule,
+    MatIconModule,
+    MyEarningsDetailsComponent,
+    UserSelectionComponent,
+  ],
   templateUrl: './my-earnings.component.html',
   styleUrls: ['./my-earnings.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,

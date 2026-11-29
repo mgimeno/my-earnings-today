@@ -1,5 +1,5 @@
 import { AppConstants } from '../constants/app.constant';
-import { LanguageHelper } from './language-helper';
+import { LanguageCodeList, LanguageHelper } from './language-helper';
 
 export class CurrencyHelper {
   private static readonly REGION_CURRENCY_SYMBOLS = new Map<string, string>([
@@ -77,11 +77,7 @@ export class CurrencyHelper {
   }
 
   static getPreferredCurrencySymbol(
-    languageCodes: readonly (
-      | string
-      | null
-      | undefined
-    )[] = LanguageHelper.getBrowserLanguageCodes(),
+    languageCodes: LanguageCodeList = LanguageHelper.getBrowserLanguageCodes(),
     supportedCurrencySymbols: readonly string[] = AppConstants.Common.CURRENCY_SYMBOLS,
   ): string {
     for (const languageCode of languageCodes) {

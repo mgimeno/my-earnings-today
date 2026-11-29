@@ -1,3 +1,11 @@
+<a
+  class="skip-link"
+  href="#main-content"
+  i18n="@@menu.skip-to-content"
+  (click)="skipToMainContent($event)"
+  >Skip to main content</a
+>
+
 <div class="main-container">
   @let desktopScreen = isDesktopScreen();
   @let url = currentUrl();
@@ -11,6 +19,8 @@
         (click)="snav.toggle()"
         aria-label="Open navigation"
         i18n-aria-label="@@menu.open-navigation"
+        aria-controls="app-navigation"
+        [attr.aria-expanded]="snav.opened"
       >
         <mat-icon>menu</mat-icon>
       </button>
@@ -28,8 +38,8 @@
   >
     <mat-sidenav
       #snav
+      id="app-navigation"
       [fixedTopGap]="desktopScreen ? 0 : 56"
-      role="navigation"
       [mode]="desktopScreen ? 'side' : 'over'"
       [opened]="desktopScreen"
       [fixedInViewport]="true"
@@ -53,6 +63,7 @@
           [routerLink]="['/']"
           (click)="scrollToTop(); !desktopScreen && snav.toggle()"
           [class.active]="url === '/' || url.startsWith('/?')"
+          [attr.aria-current]="url === '/' || url.startsWith('/?') ? 'page' : null"
           aria-label="My earnings"
           i18n-aria-label="@@menu.my-earnings"
           matTooltip="My earnings"
@@ -71,6 +82,7 @@
           [routerLink]="['/compare']"
           (click)="scrollToTop(); !desktopScreen && snav.toggle()"
           [class.active]="url.startsWith('/compare')"
+          [attr.aria-current]="url.startsWith('/compare') ? 'page' : null"
           aria-label="Compare"
           i18n-aria-label="@@menu.compare"
           matTooltip="Compare"
@@ -85,6 +97,7 @@
         <button
           mat-list-item
           type="button"
+          aria-haspopup="dialog"
           (click)="openSelectLanguage(); !desktopScreen && snav.toggle()"
           [class.grayscale-image-when-not-hover]="desktopScreen"
           aria-label="Language"
@@ -111,6 +124,7 @@
           [routerLink]="['/about']"
           (click)="scrollToTop(); !desktopScreen && snav.toggle()"
           [class.active]="url.startsWith('/about')"
+          [attr.aria-current]="url.startsWith('/about') ? 'page' : null"
           aria-label="Help"
           i18n-aria-label="@@menu.help"
           matTooltip="Help"
@@ -126,9 +140,9 @@
     </mat-sidenav>
 
     <mat-sidenav-content data-app-scroll-container>
-      <div class="router-outlet-container">
+      <main id="main-content" class="router-outlet-container" tabindex="-1">
         <router-outlet></router-outlet>
-      </div>
+      </main>
     </mat-sidenav-content>
   </mat-sidenav-container>
 
@@ -140,6 +154,7 @@
       [class.is-collapsed]="sideNavIsCollapsed"
       [attr.aria-label]="sideNavIsCollapsed ? expandNavigationLabel : collapseNavigationLabel"
       [attr.aria-expanded]="!sideNavIsCollapsed"
+      aria-controls="app-navigation"
       [title]="sideNavIsCollapsed ? expandNavigationLabel : collapseNavigationLabel"
       (click)="toggleSideNav()"
     >

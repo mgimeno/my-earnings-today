@@ -17,18 +17,27 @@
 }
 
 <mat-dialog-actions>
-  <button mat-raised-button class="dialog-cancel-button" (click)="onCancel()">
+  <!-- Initial focus goes to the safe choice when confirming would destroy something, so a reflex
+  Enter cannot delete (WAI-ARIA alert dialog pattern). -->
+  <button
+    mat-raised-button
+    type="button"
+    class="dialog-cancel-button"
+    [attr.cdkFocusInitial]="confirmButtonType === 'danger' ? '' : null"
+    (click)="onCancel()"
+  >
     {{ data.cancelButtonText }}
   </button>
   <button
     mat-raised-button
+    type="button"
     class="dialog-action-button"
     [class.dialog-action-danger]="confirmButtonType === 'danger'"
     [class.dialog-action-primary]="confirmButtonType === 'primary'"
     [style.background-color]="actionBackgroundColor"
     [style.color]="'#fff'"
+    [attr.cdkFocusInitial]="confirmButtonType === 'danger' ? null : ''"
     (click)="onConfirm()"
-    cdkFocusInitial
   >
     <mat-icon aria-hidden="true">{{ confirmButtonIcon }}</mat-icon>
     <span>{{ data.confirmButtonText }}</span>

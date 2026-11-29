@@ -5,7 +5,7 @@ import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
   {
-    ignores: ['dist/**', 'coverage/**', 'node_modules/**'],
+    ignores: ['dist/**', 'coverage/**', 'node_modules/**', 'out-tsc/**', '.angular/**'],
   },
   eslint.configs.recommended,
   ...tseslint.configs.recommended,
@@ -34,5 +34,11 @@ export default tseslint.config(
   {
     files: ['**/*.html'],
     extends: [...angular.configs.templateRecommended, ...angular.configs.templateAccessibility],
+    rules: {
+      // Not in the accessibility preset: a button without a type submits its form, and a
+      // positive tabindex scrambles the Tab order.
+      '@angular-eslint/template/button-has-type': 'error',
+      '@angular-eslint/template/no-positive-tabindex': 'error',
+    },
   },
 );

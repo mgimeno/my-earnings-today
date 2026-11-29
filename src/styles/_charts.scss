@@ -75,9 +75,13 @@
     border-bottom-color: transparent !important;
   }
 
+  // The underline alone barely changes on focus: draw the same ring as every other control.
   &.mat-focused .mat-mdc-text-field-wrapper {
-    border-color: var(--primary-color-light);
+    border-color: var(--primary-color);
+    border-radius: px-to-rem(4px);
     box-shadow: none;
+    outline: var(--focus-ring-width) solid var(--focus-color);
+    outline-offset: px-to-rem(3px);
   }
 }
 

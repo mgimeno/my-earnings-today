@@ -1,4 +1,3 @@
-import '@angular/localize/init';
 import { describe, expect, it } from 'vitest';
 import { DateHelper } from './date-helper';
 

@@ -1,8 +1,11 @@
 import {
+  afterNextRender,
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
+  ElementRef,
   inject,
+  Injector,
   OnDestroy,
   signal,
   viewChildren,
@@ -12,9 +15,9 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTabsModule } from '@angular/material/tabs';
-import { MatTooltipModule } from '@angular/material/tooltip';
 import { ActivatedRoute, Router } from '@angular/router';
 import { take } from 'rxjs';
+import { LiveUpdatesToggleComponent } from '../../shared/components/live-updates-toggle/live-updates-toggle.component';
 import { AppConstants } from '../../shared/constants/app.constant';
 import { IConfirmDialog } from '../../shared/interfaces/confirm-dialog.interface';
 import { UserSelection } from '../../shared/models/user-selection.model';
@@ -28,10 +31,10 @@ import { UserSelectionComponent } from '../user-selection/user-selection.compone
 @Component({
   imports: [
     CompareToolDetailsComponent,
+    LiveUpdatesToggleComponent,
     MatButtonModule,
     MatIconModule,
     MatTabsModule,
-    MatTooltipModule,
     UserSelectionComponent,
   ],
   templateUrl: './compare-tool.component.html',
@@ -45,6 +48,8 @@ export class CompareToolComponent implements OnDestroy {
   private readonly dialog = inject(MatDialog);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly injector = inject(Injector);
   private readonly userSelectionComponents = viewChildren(UserSelectionComponent);
   private focusRateInputTimeoutId: ReturnType<typeof setTimeout> | null = null;
 
@@ -136,9 +141,13 @@ export class CompareToolComponent implements OnDestroy {
     return this.userSelections().length < AppConstants.Common.COMPARE_TOOL_MAX_PERSONS;
   }
 
-  async removePerson(event: MouseEvent, tabIndex: number): Promise<void> {
-    event.stopPropagation();
+  getRemovePersonLabel(userSelection: UserSelection): string {
+    const personName = this.getPersonNameToRemove(userSelection);
 
+    return $localize`:@@compare-tool.remove-person-title:Remove ${personName}:personName:`;
+  }
+
+  async removePerson(tabIndex: number): Promise<void> {
     const { ConfirmDialogComponent } = await import('../confirm-dialog/confirm-dialog.component');
     const personName = this.getPersonNameToRemove(this.userSelections()[tabIndex]);
     const dialogData: IConfirmDialog = {
@@ -151,6 +160,8 @@ export class CompareToolComponent implements OnDestroy {
 
     const dialogRef = this.dialog.open(ConfirmDialogComponent, {
       data: dialogData,
+      // A destructive confirmation: screen readers announce it as an alert.
+      role: 'alertdialog',
     });
 
     dialogRef
@@ -164,8 +175,17 @@ export class CompareToolComponent implements OnDestroy {
           this.reorderUserSelections();
 
           this.activeTabIndex.set(this.userSelections()[tabIndex] ? tabIndex : tabIndex - 1);
+
+          // The button that opened the dialog went with the person: continue from their tab.
+          afterNextRender(() => this.focusActiveTab(), { injector: this.injector });
         }
       });
+  }
+
+  private focusActiveTab(): void {
+    this.elementRef.nativeElement
+      .querySelector<HTMLElement>('[role="tab"][aria-selected="true"]')
+      ?.focus();
   }
 
   private getPersonNameToRemove(userSelection: UserSelection): string {

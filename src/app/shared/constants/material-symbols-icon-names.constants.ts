@@ -15,7 +15,6 @@ export const MATERIAL_SYMBOLS_ICON_NAMES: readonly string[] = [
   'bar_chart',
   'calculate',
   'check_circle',
-  'clear',
   'compare_arrows',
   'delete',
   'edit',
@@ -28,4 +27,6 @@ export const MATERIAL_SYMBOLS_ICON_NAMES: readonly string[] = [
   'person_add',
   'list_alt',
   'share',
+  'pause',
+  'play_arrow',
 ];

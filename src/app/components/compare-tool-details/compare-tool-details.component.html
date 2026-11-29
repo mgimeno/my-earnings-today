@@ -18,9 +18,10 @@
   }
 </div>
 
-<div class="view-toggle text-center">
+<div class="view-toggle text-center" role="group" [aria-label]="viewLabel">
   <button
     mat-flat-button
+    type="button"
     [color]="isShowCharts() ? 'primary' : null"
     [attr.aria-pressed]="isShowCharts()"
     (click)="showCharts()"
@@ -30,6 +31,7 @@
   </button>
   <button
     mat-flat-button
+    type="button"
     [color]="!isShowCharts() ? 'primary' : null"
     [attr.aria-pressed]="!isShowCharts()"
     (click)="showDetails()"
@@ -41,11 +43,13 @@
 
 @if (isShowCharts()) {
   <div class="charts-container">
-    <h2>
-      <span i18n="@@compare-tool-details.total-expected">Total expected</span
+    <h2 id="total-expected-chart-title">
+      <span id="total-expected-chart-label" i18n="@@compare-tool-details.total-expected"
+        >Total expected</span
       ><mat-form-field class="chart-expected-select highlight-select">
         <mat-select
           panelClass="highlight-select-panel"
+          aria-labelledby="total-expected-chart-label"
           [(ngModel)]="chartSelectedExpectedPeriod"
           [ngModelOptions]="{ standalone: true }"
           (ngModelChange)="onChartExpectedPeriodChanged()"
@@ -56,19 +60,34 @@
         </mat-select>
       </mat-form-field>
     </h2>
-    <div class="chart-container">
-      <canvas
-        #compareEarningsChart
-        role="img"
-        aria-label="Total expected chart"
-        i18n-aria-label="@@compare-tool-details.total-expected-chart"
-      ></canvas>
-    </div>
-    <h2>
-      <span i18n="@@compare-tool-details.hours-worked-per">Hours worked per</span
+    <!-- The canvas is a picture of the numbers; the table under it is the same data in a form
+    screen readers can navigate, so the canvas itself is hidden from them. -->
+    <figure class="chart-container" aria-labelledby="total-expected-chart-title">
+      <canvas #compareEarningsChart aria-hidden="true"></canvas>
+      <table class="visually-hidden">
+        <thead>
+          <tr>
+            <th scope="col" i18n="@@compare-tool.person">Person</th>
+            <th scope="col">{{ chartSelectedExpectedPeriod.name }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of expectedChartRows(); track $index) {
+            <tr>
+              <th scope="row">{{ row.name }}</th>
+              <td>{{ row.value }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </figure>
+    <h2 id="hours-worked-chart-title">
+      <span id="hours-worked-chart-label" i18n="@@compare-tool-details.hours-worked-per"
+        >Hours worked per</span
       ><mat-form-field class="chart-hours-select highlight-select">
         <mat-select
           panelClass="highlight-select-panel"
+          aria-labelledby="hours-worked-chart-label"
           [(ngModel)]="chartSelectedHoursPeriod"
           [ngModelOptions]="{ standalone: true }"
           (ngModelChange)="onChartHoursPeriodChanged()"
@@ -79,14 +98,25 @@
         </mat-select>
       </mat-form-field>
     </h2>
-    <div class="chart-container">
-      <canvas
-        #compareHoursWorkedChart
-        role="img"
-        aria-label="Hours worked chart"
-        i18n-aria-label="@@compare-tool-details.hours-worked-chart"
-      ></canvas>
-    </div>
+    <figure class="chart-container" aria-labelledby="hours-worked-chart-title">
+      <canvas #compareHoursWorkedChart aria-hidden="true"></canvas>
+      <table class="visually-hidden">
+        <thead>
+          <tr>
+            <th scope="col" i18n="@@compare-tool.person">Person</th>
+            <th scope="col">{{ chartSelectedHoursPeriod.name }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of hoursChartRows(); track $index) {
+            <tr>
+              <th scope="row">{{ row.name }}</th>
+              <td>{{ row.value }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </figure>
   </div>
 }
 
@@ -96,6 +126,7 @@
       <mat-form-field class="details-type-select highlight-select">
         <mat-select
           panelClass="highlight-select-panel"
+          [aria-label]="amountsLabel"
           [ngModel]="detailsSelectedType()"
           [ngModelOptions]="{ standalone: true }"
           (ngModelChange)="detailsSelectedType.set($event)"

@@ -102,7 +102,12 @@
       background:
         linear-gradient(180deg, rgba(34, 87, 122, 0.07), transparent px-to-rem(180px)),
         var(--surface-color);
-      transition: width var(--motion-standard) var(--motion-ease);
+
+      // Keep Material's own transform transition next to the collapse animation: the drawer only
+      // moves focus into itself, traps it and closes on Escape once that transition has ended.
+      transition:
+        width var(--motion-standard) var(--motion-ease),
+        transform 400ms cubic-bezier(0.25, 0.8, 0.25, 1);
     }
 
     .mat-sidenav-content {

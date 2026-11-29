@@ -77,6 +77,8 @@ export class CompareToolDetailsComponent implements OnInit, OnDestroy {
     ),
   );
   readonly isShowCharts = signal(true);
+  readonly viewLabel = $localize`:@@compare-tool-details.view:View`;
+  readonly amountsLabel = $localize`:@@compare-tool-details.amounts:Amounts`;
   readonly detailsAllTypes: INameValue[] = [
     {
       name: $localize`:@@compare-tool-details.already-earned:Already earned`,
@@ -128,6 +130,12 @@ export class CompareToolDetailsComponent implements OnInit, OnDestroy {
   chartSelectedHoursPeriod: INameValue = this.chartAllHoursPeriods[1];
 
   private readonly localeDecimalsSeparator = CommonHelper.getLocaleDecimalSeparator();
+  // Chart.js animates bars growing in and does not look at the OS setting by itself.
+  private readonly chartAnimation =
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ? (false as const)
+      : undefined;
 
   constructor() {
     effect(() => {
@@ -171,23 +179,7 @@ export class CompareToolDetailsComponent implements OnInit, OnDestroy {
 
       labels.push(us.name);
 
-      switch (this.chartSelectedExpectedPeriod.value) {
-        case PeriodEnum.CurrentHour:
-          data.push(us.totalHourAmount);
-          break;
-        case PeriodEnum.CurrentDay:
-          data.push(us.totalDayAmount);
-          break;
-        case PeriodEnum.CurrentWeek:
-          data.push(us.totalWeekAmount);
-          break;
-        case PeriodEnum.CurrentMonth:
-          data.push(us.totalMonthAmount);
-          break;
-        case PeriodEnum.CurrentYear:
-          data.push(us.totalYearAmount);
-          break;
-      }
+      data.push(this.getExpectedAmount(us));
     });
 
     this.compareEarningsChart = new Chart<'bar', number[], string>(ctx, {
@@ -205,6 +197,7 @@ export class CompareToolDetailsComponent implements OnInit, OnDestroy {
       },
       options: {
         responsive: true,
+        animation: this.chartAnimation,
         scales: {
           y: {
             beginAtZero: true,
@@ -257,20 +250,7 @@ export class CompareToolDetailsComponent implements OnInit, OnDestroy {
     this.userSelections().forEach((us) => {
       labels.push(us.name);
 
-      switch (this.chartSelectedHoursPeriod.value) {
-        case PeriodEnum.CurrentDay:
-          data.push(us.workingHoursToday);
-          break;
-        case PeriodEnum.CurrentWeek:
-          data.push(us.workingHoursThisWeek);
-          break;
-        case PeriodEnum.CurrentMonth:
-          data.push(us.workingHoursThisMonth);
-          break;
-        case PeriodEnum.CurrentYear:
-          data.push(us.workingHoursThisYear);
-          break;
-      }
+      data.push(this.getHoursWorked(us));
     });
 
     this.hoursPerWeekChart = new Chart<'bar', number[], string>(ctx, {
@@ -289,6 +269,7 @@ export class CompareToolDetailsComponent implements OnInit, OnDestroy {
 
       options: {
         responsive: true,
+        animation: this.chartAnimation,
         scales: {
           y: {
             beginAtZero: true,
@@ -325,6 +306,56 @@ export class CompareToolDetailsComponent implements OnInit, OnDestroy {
         aspectRatio: 2,
       },
     });
+  }
+
+  /** The bars of the "Total expected" chart as text, for the table that stands in for the canvas. */
+  expectedChartRows(): { name: string; value: string }[] {
+    return this.userSelections().map((userSelection) => ({
+      name: userSelection.name,
+      value:
+        this.formatCurrencyAmount(
+          this.getExpectedAmount(userSelection),
+          userSelection.currencySymbol,
+        ) ?? `${userSelection.currencySymbol}0`,
+    }));
+  }
+
+  /** The bars of the "Hours worked" chart as text, for the table that stands in for the canvas. */
+  hoursChartRows(): { name: string; value: string }[] {
+    return this.userSelections().map((userSelection) => ({
+      name: userSelection.name,
+      value: this.formatHours(this.getHoursWorked(userSelection)),
+    }));
+  }
+
+  private getExpectedAmount(userSelection: UserSelection): number {
+    switch (this.chartSelectedExpectedPeriod.value) {
+      case PeriodEnum.CurrentHour:
+        return userSelection.totalHourAmount;
+      case PeriodEnum.CurrentDay:
+        return userSelection.totalDayAmount;
+      case PeriodEnum.CurrentWeek:
+        return userSelection.totalWeekAmount;
+      case PeriodEnum.CurrentMonth:
+        return userSelection.totalMonthAmount;
+      case PeriodEnum.CurrentYear:
+      default:
+        return userSelection.totalYearAmount;
+    }
+  }
+
+  private getHoursWorked(userSelection: UserSelection): number {
+    switch (this.chartSelectedHoursPeriod.value) {
+      case PeriodEnum.CurrentDay:
+        return userSelection.workingHoursToday;
+      case PeriodEnum.CurrentWeek:
+        return userSelection.workingHoursThisWeek;
+      case PeriodEnum.CurrentMonth:
+        return userSelection.workingHoursThisMonth;
+      case PeriodEnum.CurrentYear:
+      default:
+        return userSelection.workingHoursThisYear;
+    }
   }
 
   showCharts(): void {

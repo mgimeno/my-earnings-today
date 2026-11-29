@@ -1,6 +1,4 @@
-import '@angular/compiler';
 import { Injector, runInInjectionContext } from '@angular/core';
-import '@angular/localize/init';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { NotificationService } from './notification.service';
 import { ShareService } from './share.service';

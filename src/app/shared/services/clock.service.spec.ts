@@ -1,6 +1,4 @@
-import '@angular/compiler';
 import { DOCUMENT, Injector, runInInjectionContext } from '@angular/core';
-import '@angular/localize/init';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ClockService } from './clock.service';
 
@@ -130,5 +128,29 @@ describe('ClockService', () => {
 
     vi.advanceTimersByTime(1);
     expect(clockService.now().toISOString()).toBe('2026-08-05T10:00:01.000Z');
+  });
+
+  it('freezes on pause, stays frozen through visibility changes, and jumps to now on resume', () => {
+    const clockService = createClockService();
+
+    clockService.pause();
+    vi.advanceTimersByTime(5000);
+
+    expect(clockService.paused()).toBe(true);
+    expect(clockService.now().toISOString()).toBe('2026-08-05T10:00:00.000Z');
+
+    triggerVisibilityChange(true);
+    triggerVisibilityChange(false);
+    vi.advanceTimersByTime(5000);
+
+    expect(clockService.now().toISOString()).toBe('2026-08-05T10:00:00.000Z');
+
+    clockService.togglePaused();
+
+    expect(clockService.paused()).toBe(false);
+    expect(clockService.now().toISOString()).toBe('2026-08-05T10:00:10.000Z');
+
+    vi.advanceTimersByTime(1000);
+    expect(clockService.now().toISOString()).toBe('2026-08-05T10:00:11.000Z');
   });
 });

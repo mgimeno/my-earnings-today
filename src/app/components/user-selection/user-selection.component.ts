@@ -10,12 +10,14 @@ import {
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatCheckboxModule } from '@angular/material/checkbox';
-import { MatOptionModule } from '@angular/material/core';
+import { ErrorStateMatcher, MatOptionModule } from '@angular/material/core';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { AppConstants } from '../../shared/constants/app.constant';
 import { UserSelection } from '../../shared/models/user-selection.model';
+
+let nextUniqueId = 0;
 
 @Component({
   selector: 'app-user-selection',
@@ -40,6 +42,18 @@ export class UserSelectionComponent implements AfterViewInit, OnDestroy {
 
   readonly fromPlaceholder = $localize`:@@user-selection.from:From`;
   readonly toPlaceholder = $localize`:@@user-selection.to:To`;
+  readonly currencyLabel = $localize`:@@user-selection.currency:Currency`;
+  readonly payPeriodLabel = $localize`:@@user-selection.pay-period:Pay period`;
+
+  /**
+   * The fields are `required` so assistive technology announces them as such, but missing details
+   * are reported together by the dialog on Calculate: no field turns red just for being left.
+   */
+  readonly reportMissingDetailsOnCalculateOnly: ErrorStateMatcher = { isErrorState: () => false };
+
+  private readonly uniqueId = nextUniqueId++;
+  readonly workingWeekLabelId = `user-selection-${this.uniqueId}-working-week`;
+  readonly workingHoursLabelId = `user-selection-${this.uniqueId}-working-hours`;
 
   readonly namePlaceholder = computed(() =>
     this.isOtherPerson()

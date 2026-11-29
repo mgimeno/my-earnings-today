@@ -16,7 +16,7 @@ import { MatListModule } from '@angular/material/list';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { Meta, MetaDefinition, Title } from '@angular/platform-browser';
+import { Meta, MetaDefinition } from '@angular/platform-browser';
 import { NavigationEnd, NavigationError, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { take } from 'rxjs';
 import { environment } from '../environments/environment';
@@ -24,6 +24,7 @@ import { ChunkLoadReloadService } from './shared/services/chunk-load-reload.serv
 import { BrowserStorage } from './shared/utils/browser-storage';
 import { CommonHelper } from './shared/utils/common-helper';
 import { LANGUAGE_STORAGE_KEY, LanguageHelper } from './shared/utils/language-helper';
+import { focusMainHeadingOnNavigation } from './shared/utils/route-focus';
 import { ScrollHelper } from './shared/utils/scroll-helper';
 
 @Component({
@@ -45,7 +46,6 @@ import { ScrollHelper } from './shared/utils/scroll-helper';
 export class AppComponent implements OnDestroy {
   private readonly router = inject(Router);
   private readonly meta = inject(Meta);
-  private readonly title = inject(Title);
   private readonly bottomSheet = inject(MatBottomSheet);
   private readonly destroyRef = inject(DestroyRef);
   private readonly chunkLoadReloadService = inject(ChunkLoadReloadService);
@@ -82,7 +82,17 @@ export class AppComponent implements OnDestroy {
       }
     });
 
-    this.addTitleAndMetaTags();
+    this.addMetaTags();
+    focusMainHeadingOnNavigation('main-content');
+  }
+
+  /**
+   * The skip link cannot simply follow `#main-content`: with a `<base href>` the browser would
+   * resolve it against the app root and navigate there. Moving focus is what it is for anyway.
+   */
+  skipToMainContent(event: Event): void {
+    event.preventDefault();
+    document.getElementById('main-content')?.focus();
   }
 
   async openSelectLanguage(): Promise<void> {
@@ -90,6 +100,7 @@ export class AppComponent implements OnDestroy {
       await import('./components/select-language/select-language.component');
     const bottomSheetRef = this.bottomSheet.open(SelectLanguageComponent, {
       data: { currentLanguageCode: this.currentLanguageCode() },
+      ariaLabel: $localize`:@@select-language.select:Select language`,
     });
 
     bottomSheetRef
@@ -127,8 +138,8 @@ export class AppComponent implements OnDestroy {
     BrowserStorage.setLocalStorageItem(this.sideNavCollapsedStorageKey, String(collapsed));
   }
 
-  private addTitleAndMetaTags(): void {
-    this.title.setTitle($localize`:@@index.title:My Earnings Today`);
+  /** The document title itself is set per page by `AppTitleStrategy`. */
+  private addMetaTags(): void {
     this.meta.updateTag(<MetaDefinition>{
       name: 'description',
       content: $localize`:@@index.meta_description:Calculate how much you have already earned today and compare with others`,
